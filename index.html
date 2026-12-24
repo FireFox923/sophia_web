@@ -1,19 +1,18 @@
-<!DOCTYPE html>
+clean_html = '''<!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SophiaWeb — مساعد الفلسفة والمنطق الذكي</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #000000;
-      --surface: #0c1017;
-      --surface-2: #141b26;
-      --surface-3: #1c2636;
-      --text: #eef2f7;
+      --bg: #05080d;
+      --surface: #0d131c;
+      --surface-2: #151e2b;
+      --surface-3: #1e2a3c;
+      --text: #eef3f9;
       --muted: #9fb0c3;
-      --border: #263447;
+      --border: #27364b;
       --accent: #14b8a6;
       --accent-dark: #0d9488;
       --gold: #eab308;
@@ -22,10 +21,10 @@
       --err: #ef4444;
     }
     [data-theme="light"] {
-      --bg: #f3f6f9;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
-      --surface-3: #eef2f6;
+      --surface-3: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
@@ -34,107 +33,81 @@
       --gold: #b45309;
     }
     * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.8; }
-    .wrap { max-width: 1140px; margin: 20px auto; padding: 0 16px 60px; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .wrap { max-width: 1120px; margin: 18px auto; padding: 0 16px 56px; }
     header {
       display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px;
       margin-bottom: 14px;
     }
-    header h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
-    header p { margin: 3px 0 0; color: var(--muted); font-size: 0.92rem; }
+    header h1 { margin: 0; font-size: 1.45rem; color: var(--accent); }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px 20px; margin-bottom: 14px;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    label { display: block; font-size: 0.88rem; font-weight: bold; margin-bottom: 6px; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 6px; color: var(--muted); }
     input, textarea, select, button {
       width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.94rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.93rem;
     }
-    textarea { min-height: 104px; resize: vertical; }
+    textarea { min-height: 100px; resize: vertical; }
     button {
       background: var(--accent); color: #fff; border: 0; font-weight: bold; cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
+      transition: background 0.15s ease;
     }
     button:hover:not(:disabled) { background: var(--accent-dark); }
-    button:active:not(:disabled) { transform: scale(0.99); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.ghost { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-    button.small { width: auto; padding: 7px 13px; font-size: 0.86rem; }
+    button.small { width: auto; padding: 7px 13px; font-size: 0.85rem; }
     .status {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: var(--surface-2); border-right: 4px solid var(--accent); font-size: 0.9rem;
+      background: var(--surface-2); border-right: 4px solid var(--accent); font-size: 0.88rem;
     }
-    .progress-wrap {
-      display: none; margin-top: 10px; background: var(--surface-2); border-radius: 999px;
-      overflow: hidden; height: 10px; border: 1px solid var(--border);
-    }
-    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
     .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .tab { width: auto; padding: 8px 14px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.88rem; }
+    .tab { width: auto; padding: 8px 13px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.86rem; }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; margin-top: 10px; }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .answer-box {
-      margin-top: 12px; padding: 16px; border-radius: 12px;
+      margin-top: 12px; padding: 14px 16px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border); white-space: pre-wrap;
     }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-    .philo-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .philo-card h3 { margin: 0; color: var(--accent); font-size: 1.08rem; }
-    .tag {
-      display: inline-block; font-size: 0.76rem; padding: 2px 9px; border-radius: 999px;
-      background: rgba(20,184,166,0.16); color: var(--accent); margin-left: 6px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+    .philo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .philo-card h3 { margin: 6px 0; color: var(--accent); font-size: 1.05rem; }
+    .tag { display: inline-block; font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; background: rgba(20,184,166,0.16); color: var(--accent); margin-left: 6px; }
     .tag.gold { background: rgba(234,179,8,0.18); color: var(--gold); }
-    .cmp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
-    .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; vertical-align: top; }
+    .cmp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
     .cmp-table th { background: var(--surface-3); color: var(--accent); }
     .q-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .opt { display: block; text-align: right; margin-top: 6px; background: var(--surface); border: 1px solid var(--border); }
     .opt.correct { border-color: var(--ok); background: rgba(34,197,94,0.16); }
     .opt.wrong { border-color: var(--err); background: rgba(239,68,68,0.16); }
     .source-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.9rem; }
-    .pinned-book {
-      background: linear-gradient(135deg, rgba(20,184,166,0.14), rgba(234,179,8,0.08));
-      border: 1px solid var(--accent); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
-    }
     .pomodoro {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
     }
-    .timer-num { font-size: 1.5rem; font-weight: bold; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .timer-num { font-size: 1.45rem; font-weight: bold; color: var(--accent); font-variant-numeric: tabular-nums; }
     .log-item { padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.88rem; }
-    .hint { color: var(--muted); font-size: 0.84rem; margin-top: 7px; }
-    .badge { display: inline-block; font-size: 0.78rem; font-weight: bold; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .badge.ok { background: rgba(34,197,94,0.16); color: var(--ok); }
-    .badge.warn { background: rgba(245,158,11,0.18); color: var(--warn); }
-    .badge.ai { background: rgba(20,184,166,0.2); color: var(--accent); }
+    .hint { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
     .chat-box {
-      display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;
       padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
     }
-    .msg { padding: 12px 14px; border-radius: 12px; max-width: 92%; white-space: pre-wrap; font-size: 0.93rem; }
+    .msg { padding: 11px 14px; border-radius: 12px; max-width: 92%; white-space: pre-wrap; font-size: 0.92rem; }
     .msg.user { align-self: flex-start; background: rgba(20,184,166,0.18); border: 1px solid var(--accent); }
     .msg.ai { align-self: flex-end; background: var(--surface-3); border: 1px solid var(--border); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
     .toast {
       position: fixed; bottom: 18px; left: 18px; z-index: 9999;
       background: var(--surface-3); color: var(--text); border: 1px solid var(--accent);
-      padding: 10px 16px; border-radius: 12px; font-size: 0.9rem; display: none;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    }
-    .syll-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-    @media print {
-      header, .tabs, .actions, #handoutInput, #apiKey, .pomodoro, .no-print, .toast { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card, .answer-box, .philo-card, .q-box, .cmp-table th, .cmp-table td { background: #fff; color: #000; border-color: #ccc; }
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; display: none;
     }
   </style>
 </head>
@@ -144,20 +117,20 @@
     <header>
       <div>
         <h1>SophiaWeb — مساعد الفلسفة والمنطق الذكي</h1>
-        <p>منصة فلسفة ومنطق للثانوية: مساعد ذكاء اصطناعي حي، كتاب الامتحان مثبت كمرجع أساسي، إضافة الملازم فقط، وتحليل منطقي تفاعلي</p>
+        <p>نسخة مستقرة متكاملة — مرتبطة بقاعدة بيانات Firebase Realtime Database مع وضع محلي آمن</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+      <div class="row" style="margin:0;">
         <button class="ghost small" type="button" id="themeBtn">تبديل المظهر</button>
-        <button class="ghost small" type="button" id="printBtn">طباعة / PDF</button>
+        <button class="ghost small" type="button" id="syncBtn">مزامنة DB</button>
       </div>
     </header>
 
     <section class="card pomodoro">
       <div>
-        <strong>مؤقت المذاكرة (Pomodoro)</strong>
-        <span class="hint" id="pomoMode" style="margin-right:8px;">جلسة تأمل ومنطق (25 د)</span>
+        <strong>مؤقت المذاكرة</strong>
+        <span class="hint" id="pomoMode" style="margin-right:8px;">جلسة تركيز (25 د)</span>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="row" style="margin:0;">
         <span class="timer-num" id="pomoDisplay">25:00</span>
         <button class="small" type="button" id="pomoStartBtn">بدء / إيقاف</button>
         <button class="ghost small" type="button" id="pomoResetBtn">إعادة</button>
@@ -166,52 +139,423 @@
     </section>
 
     <section class="card">
-      <div class="pinned-book">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
-          <div>
-            <span class="tag gold">مرجع أساسي مثبت</span>
-            <strong style="font-size:1.05rem;">الامتحان في الفلسفة والمنطق — الصف الأول الثانوي (الفصل الدراسي الأول)</strong>
-            <div class="hint" style="margin-top:4px;">مفعّل تلقائياً ضمن قاعدة المعرفة الثابتة (تم إلغاء رفع الملفات العامة).</div>
-          </div>
-        </div>
-      </div>
-
       <div class="grid-2">
         <div>
-          <label for="handoutTitle">إضافة ملزمة فقط (عنوان الملزمة)</label>
-          <input type="text" id="handoutTitle" placeholder="مثال: ملزمة القياس والاستقراء - أ. فلان" />
+          <label for="handoutTitle">عنوان الملزمة</label>
+          <input type="text" id="handoutTitle" placeholder="مثال: ملزمة القياس والاستقراء" />
         </div>
         <div>
-          <label for="apiKey">مفتاح Gemini API (للمساعد الذكي الفعلي — يُحفظ محلياً)</label>
-          <div style="display:flex;gap:8px;">
-            <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" />
+          <label for="apiKey">مفتاح Gemini API (اختياري للرد الحي)</label>
+          <div class="row" style="margin:0;">
+            <input type="password" id="apiKey" placeholder="AIza..." style="flex:1;min-width:160px;" />
             <button class="ghost small" type="button" id="testKeyBtn">اختبار</button>
           </div>
         </div>
       </div>
-
-      <div class="grid-2" style="margin-top:10px;">
-        <div>
-          <label for="handoutInput">ملف الملزمة (PDF نصي للملازم فقط)</label>
-          <input type="file" id="handoutInput" accept="application/pdf" />
-        </div>
-        <div style="display:flex;align-items:flex-end;gap:8px;">
-          <select id="aiModelSelect" aria-label="نموذج الذكاء الاصطناعي">
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (الافتراضي الموصى به)</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro (تحليل فلسفي ومنطقي أعمق)</option>
-          </select>
-          <button type="button" class="ghost small" id="clearHandoutsBtn">حذف الملازم</button>
-        </div>
-      </div>
-
-      <div class="status" id="statusBox">المرجع الثابت «الامتحان في الفلسفة والمنطق (1 ثانوي - ترم أول)» جاهز — أضف مفتاح Gemini لتفعيل الذكاء الاصطناعي الحي أو استخدم المحرك المنطقي التفاعلي.</div>
-      <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status" id="statusBox">جاري تهيئة SophiaWeb...</div>
     </section>
 
     <section class="card">
       <div class="tabs" role="tablist">
-        <button class="tab active" type="button" data-tab="ai-chat">مساعد الذكاء الاصطناعي</button>
-        <button class="tab" type="button" data-tab="ask">اسأل الفيلسوف والمنطقي</button>
-        <button class="tab" type="button" data-tab="syllogism">مختبر القياس والمنطق</button>
-        <button class="tab" type="button" data-tab="compare">مقارنات فلسفة ومنطق</button>
-        <button
+        <button class="tab active" type="button" data-tab="chat">المساعد</button>
+        <button class="tab" type="button" data-tab="logic">مختبر المنطق</button>
+        <button class="tab" type="button" data-tab="compare">المقارنات</button>
+        <button class="tab" type="button" data-tab="philosophers">الفلاسفة</button>
+        <button class="tab" type="button" data-tab="quiz">الاختبارات</button>
+        <button class="tab" type="button" data-tab="notes">الملازم</button>
+        <button class="tab" type="button" data-tab="log">السجل</button>
+      </div>
+
+      <div class="panel active" id="panel-chat">
+        <div class="chat-box" id="chatBox">
+          <div class="msg ai">أهلاً بك في SophiaWeb. اسألني عن الاستغراق، القياس الأرسطي، المغالطات، أو مبادئ التفكير الفلسفي.</div>
+        </div>
+        <div class="row">
+          <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." style="flex:1;min-width:220px;" />
+          <button class="small" type="button" id="sendChatBtn">إرسال</button>
+          <button class="ghost small" type="button" id="clearChatBtn">مسح</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-logic">
+        <label>تحليل استغراق قضية حملية</label>
+        <div class="row">
+          <select id="propType" style="max-width:240px;">
+            <option value="A">كلية موجبة (A)</option>
+            <option value="E">كلية سالبة (E)</option>
+            <option value="I">جزئية موجبة (I)</option>
+            <option value="O">جزئية سالبة (O)</option>
+          </select>
+          <input type="text" id="subjInput" placeholder="الموضوع" style="flex:1;min-width:130px;" />
+          <input type="text" id="predInput" placeholder="المحمول" style="flex:1;min-width:130px;" />
+          <button class="small" type="button" id="analyzePropBtn">تحليل</button>
+        </div>
+        <div class="answer-box" id="propOutput">اختر نوع القضية وأدخل الحدين ثم اضغط «تحليل».</div>
+      </div>
+
+      <div class="panel" id="panel-compare">
+        <div class="row">
+          <select id="compareSelect" style="flex:1;min-width:220px;"></select>
+          <button class="small" type="button" id="renderCompareBtn">عرض الجدول</button>
+        </div>
+        <div id="compareBox"></div>
+      </div>
+
+      <div class="panel" id="panel-philosophers">
+        <input type="text" id="philoSearch" placeholder="ابحث باسم فيلسوف أو مدرسة..." />
+        <div class="cards-grid" id="philoGrid"></div>
+      </div>
+
+      <div class="panel" id="panel-quiz">
+        <div class="row">
+          <button class="small" type="button" id="shortQuizBtn">اختبار قصير (4 أسئلة)</button>
+          <button class="small" type="button" id="fullQuizBtn">اختبار شامل (8 أسئلة)</button>
+          <button class="ghost small" type="button" id="shuffleQuizBtn">إعادة توزيع</button>
+          <span id="quizScore" style="font-weight:bold;color:var(--accent);"></span>
+        </div>
+        <div id="quizContainer" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel" id="panel-notes">
+        <label for="pasteText">إضافة نص ملزمة إلى Firebase</label>
+        <textarea id="pasteText" placeholder="اكتب أو الصق نص الملزمة هنا..."></textarea>
+        <div class="actions">
+          <button type="button" id="addNoteBtn">حفظ الملزمة</button>
+        </div>
+        <div id="notesList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel" id="panel-log">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <strong>سجل الأنشطة</strong>
+          <button class="ghost small" type="button" id="clearLogBtn">مسح السجل</button>
+        </div>
+        <div id="logList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const DB_URL = "https://sophiaweb-default-rtdb.firebaseio.com";
+      const KEY_STORAGE = "sophiaweb_gemini_key_v1";
+
+      const COMPARISONS = [
+        {
+          id: "phil_sci",
+          title: "التفكير الفلسفي vs التفكير العلمي",
+          headers: ["البند", "الفلسفي", "العلمي"],
+          rows: [
+            ["الموضوع", "قضايا كلية ووجودية", "ظواهر جزئية قابلة للقياس"],
+            ["المنهج", "التأمل والنقد والتحليل", "الملاحظة والفرض والتجربة"]
+          ]
+        },
+        {
+          id: "ded_ind",
+          title: "الاستنباط vs الاستقراء",
+          headers: ["البند", "الاستنباط", "الاستقراء"],
+          rows: [
+            ["الاتجاه", "من العام إلى الخاص", "من الخاص إلى العام"],
+            ["النتيجة", "يقينية", "احتمالية"]
+          ]
+        }
+      ];
+
+      const PHILOSOPHERS = [
+        { name: "أرسطو", school: "المنطق الصوري", idea: "واضع قواعد القياس الحملي والاستغراق." },
+        { name: "سقراط", school: "الحوار", idea: "الوصول إلى الحقيقة عبر التساؤل المنظم." },
+        { name: "ديكارت", school: "الشك المنهجي", idea: "الشك للوصول إلى يقين راسخ." },
+        { name: "بيكون", school: "الاستقراء", idea: "تطوير المنهج التجريبي." }
+      ];
+
+      const QUIZ_BANK = [
+        { gov: "القاهرة", q: "البحث في العلل البعيدة والكلية يعبّر عن:", opts: ["التفكير الفلسفي", "التفكير الخرافي", "الحساب المباشر", "التقليد الأعمى"] },
+        { gov: "الجيزة", q: "القضية التي تستغرق الموضوع والمحمول معاً هي:", opts: ["الكلية السالبة (E)", "الكلية الموجبة (A)", "الجزئية الموجبة (I)", "الجزئية السالبة (O)"] },
+        { gov: "الإسكندرية", q: "الانتقال من الخاص إلى العام بنتيجة احتمالية هو:", opts: ["الاستقراء", "القياس الصوري", "الهوية", "المصادرة"] },
+        { gov: "الدقهلية", q: "مهاجمة شخص القائل بدلاً من حجته تُسمى:", opts: ["الشخصنة", "الاستغراق", "التحليل", "البرهان"] },
+        { gov: "الشرقية", q: "الجزئية السالبة (O) تستغرق:", opts: ["المحمول فقط", "الموضوع فقط", "كلا الحدين", "لا شيء"] },
+        { gov: "القليوبية", q: "من شروط الشكل الأول للقياس الأرسطي:", opts: ["إيجاب الصغرى وكلية الكبرى", "سلب الكبرى", "حذف النتيجة", "تعدد الموضوع"] },
+        { gov: "الغربية", q: "الاستدلال الذي لا تتجاوز نتيجته مقدماته هو:", opts: ["الاستنباط", "الاستقراء الناقص", "الشائعة", "المغالطة"] },
+        { gov: "المنوفية", q: "مبدأ «الشيء هو نفسه» يُسمى:", opts: ["الهوية", "الثالث المرفوع", "التعميم", "الاحتمال"] }
+      ];
+
+      let notes = [];
+      let logs = [];
+      let activeQuiz = QUIZ_BANK.slice(0, 4);
+
+      const $ = (id) => document.getElementById(id);
+      const toastBox = $("toastBox");
+      function toast(msg) {
+        toastBox.textContent = msg;
+        toastBox.style.display = "block";
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastBox.style.display = "none"; }, 2200);
+      }
+      function setStatus(msg) { $("statusBox").textContent = msg; }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      }
+
+      async function db(path, method = "GET", body = null) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4500);
+        try {
+          const res = await fetch(`${DB_URL}/${path}.json`, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: body ? JSON.stringify(body) : undefined,
+            signal: ctrl.signal
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      function renderLogs() {
+        $("logList").innerHTML = logs.length
+          ? logs.slice(0, 15).map((x) => `<div class="log-item"><strong>[${esc(x.t)}] ${esc(x.type)}:</strong> ${esc(x.detail)}</div>`).join("")
+          : '<p class="hint">لا توجد سجلات بعد.</p>';
+      }
+
+      async function addLog(type, detail) {
+        const entry = {
+          t: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+          type,
+          detail,
+          ts: Date.now()
+        };
+        logs.unshift(entry);
+        renderLogs();
+        try { await db("sophiaweb/logs", "POST", entry); } catch {}
+      }
+
+      function renderNotes() {
+        $("notesList").innerHTML = notes.length
+          ? notes.map((n) => `<div class="source-item"><strong>${esc(n.title)}:</strong> ${esc(n.text)}</div>`).join("")
+          : '<p class="hint">لا توجد ملازم محفوظة بعد.</p>';
+      }
+
+      async function syncFromDB() {
+        setStatus("جاري المزامنة مع Firebase...");
+        try {
+          const [cloudNotes, cloudLogs] = await Promise.all([
+            db("sophiaweb/notes").catch(() => null),
+            db("sophiaweb/logs").catch(() => null)
+          ]);
+          if (cloudNotes && typeof cloudNotes === "object") {
+            notes = Object.values(cloudNotes).filter((x) => x && x.text);
+            renderNotes();
+          }
+          if (cloudLogs && typeof cloudLogs === "object") {
+            logs = Object.values(cloudLogs).filter((x) => x && x.type).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+            renderLogs();
+          }
+          setStatus("متصل بقاعدة البيانات: " + DB_URL);
+        } catch {
+          setStatus("الوضع المحلي نشط (تحقق من Rules في Firebase إذا أردت المزامنة السحابية).");
+        }
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const panel = $("panel-" + btn.dataset.tab);
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      // Theme & Sync
+      $("themeBtn").addEventListener("click", () => {
+        const el = document.documentElement;
+        el.dataset.theme = el.dataset.theme === "dark" ? "light" : "dark";
+        toast("تم تبديل المظهر");
+      });
+      $("syncBtn").addEventListener("click", syncFromDB);
+
+      // Pomodoro
+      let sec = 25 * 60, isBreak = false, timer = null;
+      const drawTimer = () => {
+        $("pomoDisplay").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      };
+      $("pomoStartBtn").addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; toast("تم الإيقاف"); return; }
+        toast("بدأ المؤقت");
+        timer = setInterval(() => {
+          if (sec > 0) { sec--; drawTimer(); } else { clearInterval(timer); timer = null; toast("انتهى الوقت"); }
+        }, 1000);
+      });
+      $("pomoResetBtn").addEventListener("click", () => {
+        clearInterval(timer); timer = null; sec = isBreak ? 300 : 1500; drawTimer();
+      });
+      $("pomoSwitchBtn").addEventListener("click", () => {
+        clearInterval(timer); timer = null; isBreak = !isBreak; sec = isBreak ? 300 : 1500;
+        $("pomoMode").textContent = isBreak ? "راحة (5 د)" : "جلسة تركيز (25 د)";
+        drawTimer();
+      });
+      drawTimer();
+
+      // API Key
+      try { $("apiKey").value = localStorage.getItem(KEY_STORAGE) || ""; } catch {}
+      $("apiKey").addEventListener("input", () => {
+        try { localStorage.setItem(KEY_STORAGE, $("apiKey").value.trim()); } catch {}
+      });
+      async function askGemini(prompt) {
+        const key = $("apiKey").value.trim();
+        if (!key) return null;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || "API Error");
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      }
+      $("testKeyBtn").addEventListener("click", async () => {
+        try {
+          const out = await askGemini("قل: جاهز");
+          toast(out ? "المفتاح يعمل" : "أدخل المفتاح أولاً");
+        } catch (e) { toast("فشل: " + e.message); }
+      });
+
+      // Chat
+      function addMsg(role, text) {
+        const d = document.createElement("div");
+        d.className = "msg " + role;
+        d.textContent = text;
+        $("chatBox").appendChild(d);
+        $("chatBox").scrollTop = $("chatBox").scrollHeight;
+      }
+      async function sendChat() {
+        const q = $("chatInput").value.trim();
+        if (!q) return toast("اكتب سؤالاً");
+        $("chatInput").value = "";
+        addMsg("user", q);
+        try {
+          const ai = await askGemini("أجب باختصار ودقة في الفلسفة والمنطق: " + q);
+          addMsg("ai", ai || `تحليل مبدئي لسؤالك «${q}»: راجع تعريف الحد، نوع القضية، وسلامة اللزوم المنطقي.`);
+        } catch {
+          addMsg("ai", `وضع محلي: «${q}» — افصل بين صدق القضايا في الواقع وصحة الاستدلال.`);
+        }
+        addLog("سؤال", q.slice(0, 40));
+      }
+      $("sendChatBtn").addEventListener("click", sendChat);
+      $("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+      $("clearChatBtn").addEventListener("click", () => {
+        $("chatBox").innerHTML = '<div class="msg ai">تم مسح المحادثة.</div>';
+      });
+
+      // Logic lab
+      const MAP = {
+        A: ["كلية موجبة", "مستغرق", "غير مستغرق"],
+        E: ["كلية سالبة", "مستغرق", "مستغرق"],
+        I: ["جزئية موجبة", "غير مستغرق", "غير مستغرق"],
+        O: ["جزئية سالبة", "غير مستغرق", "مستغرق"]
+      };
+      $("analyzePropBtn").addEventListener("click", () => {
+        const m = MAP[$("propType").value];
+        const s = $("subjInput").value.trim() || "الموضوع";
+        const p = $("predInput").value.trim() || "المحمول";
+        $("propOutput").textContent = `النوع: ${m[0]}\n«${s}»: ${m[1]}\n«${p}»: ${m[2]}`;
+        addLog("تحليل قضية", `${s} / ${p}`);
+      });
+
+      // Compare
+      COMPARISONS.forEach((c) => {
+        const o = document.createElement("option");
+        o.value = c.id; o.textContent = c.title;
+        $("compareSelect").appendChild(o);
+      });
+      function drawCompare() {
+        const c = COMPARISONS.find((x) => x.id === $("compareSelect").value) || COMPARISONS[0];
+        $("compareBox").innerHTML = `<table class="cmp-table"><thead><tr>${c.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+          c.rows.map((r) => `<tr>${r.map((d) => `<td>${esc(d)}</td>`).join("")}</tr>`).join("")
+        }</tbody></table>`;
+      }
+      $("renderCompareBtn").addEventListener("click", drawCompare);
+      drawCompare();
+
+      // Philosophers
+      function drawPhilosophers(q = "") {
+        const f = q.trim();
+        const list = PHILOSOPHERS.filter((p) => !f || p.name.includes(f) || p.school.includes(f) || p.idea.includes(f));
+        $("philoGrid").innerHTML = list.map((p) => `<div class="philo-card"><span class="tag gold">${esc(p.school)}</span><h3>${esc(p.name)}</h3><p class="hint">${esc(p.idea)}</p></div>`).join("");
+      }
+      $("philoSearch").addEventListener("input", (e) => drawPhilosophers(e.target.value));
+      drawPhilosophers();
+
+      // Quiz
+      function renderQuiz(list) {
+        let score = 0;
+        const done = new Set();
+        $("quizScore").textContent = "";
+        $("quizContainer").innerHTML = "";
+        list.forEach((item, i) => {
+          const box = document.createElement("div");
+          box.className = "q-box";
+          box.innerHTML = `<span class="tag">${esc(item.gov)}</span><strong>${i + 1}. ${esc(item.q)}</strong>`;
+          const order = item.opts.map((t, idx) => ({ t, ok: idx === 0 })).sort(() => Math.random() - 0.5);
+          order.forEach((o, oi) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "opt"; b.textContent = o.t;
+            b.addEventListener("click", () => {
+              if (done.has(i)) return;
+              done.add(i);
+              const btns = box.querySelectorAll(".opt");
+              const okIdx = order.findIndex((x) => x.ok);
+              btns[okIdx].classList.add("correct");
+              if (oi === okIdx) score++; else b.classList.add("wrong");
+              $("quizScore").textContent = `النتيجة: ${score} / ${list.length}`;
+              if (done.size === list.length) {
+                addLog("اختبار", `${score}/${list.length}`);
+                db("sophiaweb/quizResults", "POST", { score, total: list.length, at: Date.now() }).catch(() => {});
+              }
+            });
+            box.appendChild(b);
+          });
+          $("quizContainer").appendChild(box);
+        });
+      }
+      $("shortQuizBtn").addEventListener("click", () => { activeQuiz = QUIZ_BANK.slice(0, 4); renderQuiz(activeQuiz); toast("اختبار قصير"); });
+      $("fullQuizBtn").addEventListener("click", () => { activeQuiz = QUIZ_BANK.slice(); renderQuiz(activeQuiz); toast("اختبار شامل"); });
+      $("shuffleQuizBtn").addEventListener("click", () => { renderQuiz(activeQuiz); toast("تمت إعادة التوزيع"); });
+      renderQuiz(activeQuiz);
+
+      // Notes
+      $("addNoteBtn").addEventListener("click", async () => {
+        const text = $("pasteText").value.trim();
+        const title = $("handoutTitle").value.trim() || "ملزمة";
+        if (text.length < 5) return toast("اكتب نصاً أطول");
+        const item = { title, text, ts: Date.now() };
+        notes.unshift(item);
+        $("pasteText").value = "";
+        renderNotes();
+        try { await db("sophiaweb/notes", "POST", item); toast("تم الحفظ في Firebase"); } catch { toast("حُفظ محلياً"); }
+        addLog("ملزمة", title);
+      });
+      renderNotes();
+
+      // Clear log
+      $("clearLogBtn").addEventListener("click", async () => {
+        logs = [];
+        renderLogs();
+        try { await db("sophiaweb/logs", "DELETE"); } catch {}
+        toast("تم مسح السجل");
+      });
+      renderLogs();
+
+      syncFromDB();
+    })();
+  </script>
+</body>
+</html>'''
+
+with open("SophiaWeb_clean.html", "w", encoding="utf-8") as f:
+    f.write(clean_html)
+print("Saved SophiaWeb_clean.html", len(clean_html))
+
