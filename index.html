@@ -1,4 +1,4 @@
-clean_html = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -17,7 +17,6 @@ clean_html = '''<!DOCTYPE html>
       --accent-dark: #0d9488;
       --gold: #eab308;
       --ok: #22c55e;
-      --warn: #f59e0b;
       --err: #ef4444;
     }
     [data-theme="light"] {
@@ -47,7 +46,6 @@ clean_html = '''<!DOCTYPE html>
       padding: 18px 20px; margin-bottom: 14px;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 6px; color: var(--muted); }
     input, textarea, select, button {
       width: 100%; padding: 10px 12px; border-radius: 10px;
@@ -59,7 +57,6 @@ clean_html = '''<!DOCTYPE html>
       transition: background 0.15s ease;
     }
     button:hover:not(:disabled) { background: var(--accent-dark); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.ghost { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
     button.small { width: auto; padding: 7px 13px; font-size: 0.85rem; }
     .status {
@@ -117,7 +114,7 @@ clean_html = '''<!DOCTYPE html>
     <header>
       <div>
         <h1>SophiaWeb — مساعد الفلسفة والمنطق الذكي</h1>
-        <p>نسخة مستقرة متكاملة — مرتبطة بقاعدة بيانات Firebase Realtime Database مع وضع محلي آمن</p>
+        <p>نسخة مستقرة متكاملة — مرتبطة بقاعدة بيانات Firebase Realtime Database مع قاموس محلي ووضع Gemini</p>
       </div>
       <div class="row" style="margin:0;">
         <button class="ghost small" type="button" id="themeBtn">تبديل المظهر</button>
@@ -168,7 +165,7 @@ clean_html = '''<!DOCTYPE html>
 
       <div class="panel active" id="panel-chat">
         <div class="chat-box" id="chatBox">
-          <div class="msg ai">أهلاً بك في SophiaWeb. اسألني عن الاستغراق، القياس الأرسطي، المغالطات، أو مبادئ التفكير الفلسفي.</div>
+          <div class="msg ai">أهلاً بك في SophiaWeb. اسألني عن أساليب التفكير، الاستغراق، القياس الأرسطي، أو المغالطات.</div>
         </div>
         <div class="row">
           <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." style="flex:1;min-width:220px;" />
@@ -358,7 +355,6 @@ clean_html = '''<!DOCTYPE html>
         }
       }
 
-      // Tabs
       document.querySelectorAll(".tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
@@ -369,7 +365,6 @@ clean_html = '''<!DOCTYPE html>
         });
       });
 
-      // Theme & Sync
       $("themeBtn").addEventListener("click", () => {
         const el = document.documentElement;
         el.dataset.theme = el.dataset.theme === "dark" ? "light" : "dark";
@@ -377,7 +372,6 @@ clean_html = '''<!DOCTYPE html>
       });
       $("syncBtn").addEventListener("click", syncFromDB);
 
-      // Pomodoro
       let sec = 25 * 60, isBreak = false, timer = null;
       const drawTimer = () => {
         $("pomoDisplay").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
@@ -399,7 +393,6 @@ clean_html = '''<!DOCTYPE html>
       });
       drawTimer();
 
-      // API Key
       try { $("apiKey").value = localStorage.getItem(KEY_STORAGE) || ""; } catch {}
       $("apiKey").addEventListener("input", () => {
         try { localStorage.setItem(KEY_STORAGE, $("apiKey").value.trim()); } catch {}
@@ -423,7 +416,6 @@ clean_html = '''<!DOCTYPE html>
         } catch (e) { toast("فشل: " + e.message); }
       });
 
-      // Chat
       function addMsg(role, text) {
         const d = document.createElement("div");
         d.className = "msg " + role;
@@ -431,16 +423,64 @@ clean_html = '''<!DOCTYPE html>
         $("chatBox").appendChild(d);
         $("chatBox").scrollTop = $("chatBox").scrollHeight;
       }
+
+      const LOCAL_TOPICS = [
+        {
+          keys: ["اساليب التفكير", "أساليب التفكير", "اسلوب التفكير", "أسلوب التفكير"],
+          reply:
+            "أساليب التفكير (الامتحان — 1 ثانوي):\n" +
+            "1) الخرافي: تعليل وهمي غير مبرهن.\n" +
+            "2) الديني: ربط الكون بقدرة الله وحكمته.\n" +
+            "3) الفلسفي: بحث في العلل البعيدة والكلية بالتأمل والنقد.\n" +
+            "4) العلمي: بحث في العلل القريبة بالملاحظة والتجربة.\n" +
+            "5) الإبداعي: ابتكار حلول أو رؤى جديدة."
+        },
+        {
+          keys: ["استغراق", "قضية", "القضايا"],
+          reply:
+            "استغراق الحدود في القضايا الحملية:\n" +
+            "• الكلية الموجبة (A): الموضوع فقط.\n" +
+            "• الكلية السالبة (E): الموضوع والمحمول.\n" +
+            "• الجزئية الموجبة (I): لا شيء.\n" +
+            "• الجزئية السالبة (O): المحمول فقط."
+        },
+        {
+          keys: ["مغالطات", "مغالطة", "الشخصنة", "المصادرة"],
+          reply:
+            "أشهر المغالطات المنطقية:\n" +
+            "• الشخصنة: مهاجمة شخص القائل بدلاً من حجته.\n" +
+            "• الاحتكام للأغلبية: اعتبار كثرة المؤيدين دليلاً على الصدق.\n" +
+            "• المصادرة على المطلوب: افتراض النتيجة ضمن المقدمات."
+        },
+        {
+          keys: ["قياس", "أرسطي", "القياس"],
+          reply:
+            "القياس الأرسطي (الشكل الأول):\n" +
+            "• يشترط كلية الكبرى وإيجاب الصغرى.\n" +
+            "• الحد الأوسط يربط المقدمتين ولا يظهر في النتيجة."
+        }
+      ];
+
+      function localKnowledgeReply(q) {
+        const norm = q.toLowerCase();
+        for (const item of LOCAL_TOPICS) {
+          if (item.keys.some((k) => norm.includes(k.toLowerCase()))) {
+            return item.reply;
+          }
+        }
+        return `لم أجد تعريفاً مباشراً لـ «${q}» في القاموس المحلي؛ أضف مفتاح Gemini API بالأعلى للحصول على شرح تفصيلي حر.`;
+      }
+
       async function sendChat() {
         const q = $("chatInput").value.trim();
         if (!q) return toast("اكتب سؤالاً");
         $("chatInput").value = "";
         addMsg("user", q);
         try {
-          const ai = await askGemini("أجب باختصار ودقة في الفلسفة والمنطق: " + q);
-          addMsg("ai", ai || `تحليل مبدئي لسؤالك «${q}»: راجع تعريف الحد، نوع القضية، وسلامة اللزوم المنطقي.`);
+          const ai = await askGemini("أجب بدقة ووضوح لطلاب أولى ثانوي في الفلسفة والمنطق: " + q);
+          addMsg("ai", ai || localKnowledgeReply(q));
         } catch {
-          addMsg("ai", `وضع محلي: «${q}» — افصل بين صدق القضايا في الواقع وصحة الاستدلال.`);
+          addMsg("ai", localKnowledgeReply(q));
         }
         addLog("سؤال", q.slice(0, 40));
       }
@@ -450,7 +490,6 @@ clean_html = '''<!DOCTYPE html>
         $("chatBox").innerHTML = '<div class="msg ai">تم مسح المحادثة.</div>';
       });
 
-      // Logic lab
       const MAP = {
         A: ["كلية موجبة", "مستغرق", "غير مستغرق"],
         E: ["كلية سالبة", "مستغرق", "مستغرق"],
@@ -465,7 +504,6 @@ clean_html = '''<!DOCTYPE html>
         addLog("تحليل قضية", `${s} / ${p}`);
       });
 
-      // Compare
       COMPARISONS.forEach((c) => {
         const o = document.createElement("option");
         o.value = c.id; o.textContent = c.title;
@@ -480,7 +518,6 @@ clean_html = '''<!DOCTYPE html>
       $("renderCompareBtn").addEventListener("click", drawCompare);
       drawCompare();
 
-      // Philosophers
       function drawPhilosophers(q = "") {
         const f = q.trim();
         const list = PHILOSOPHERS.filter((p) => !f || p.name.includes(f) || p.school.includes(f) || p.idea.includes(f));
@@ -489,7 +526,6 @@ clean_html = '''<!DOCTYPE html>
       $("philoSearch").addEventListener("input", (e) => drawPhilosophers(e.target.value));
       drawPhilosophers();
 
-      // Quiz
       function renderQuiz(list) {
         let score = 0;
         const done = new Set();
@@ -526,7 +562,6 @@ clean_html = '''<!DOCTYPE html>
       $("shuffleQuizBtn").addEventListener("click", () => { renderQuiz(activeQuiz); toast("تمت إعادة التوزيع"); });
       renderQuiz(activeQuiz);
 
-      // Notes
       $("addNoteBtn").addEventListener("click", async () => {
         const text = $("pasteText").value.trim();
         const title = $("handoutTitle").value.trim() || "ملزمة";
@@ -540,7 +575,6 @@ clean_html = '''<!DOCTYPE html>
       });
       renderNotes();
 
-      // Clear log
       $("clearLogBtn").addEventListener("click", async () => {
         logs = [];
         renderLogs();
@@ -553,9 +587,4 @@ clean_html = '''<!DOCTYPE html>
     })();
   </script>
 </body>
-</html>'''
-
-with open("SophiaWeb_clean.html", "w", encoding="utf-8") as f:
-    f.write(clean_html)
-print("Saved SophiaWeb_clean.html", len(clean_html))
-
+</html>
